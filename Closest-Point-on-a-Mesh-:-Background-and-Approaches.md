@@ -1,7 +1,6 @@
 ## PROBLEM STATEMENT
 Given a Mesh, a Query Point and a search radius, retrieve the __closest point *on* the mesh__ if it exists.
 
-***
 ## Assumptions for the code
 * The mesh will be a triangulated mesh
 * Input is from PLY ASCII file format
