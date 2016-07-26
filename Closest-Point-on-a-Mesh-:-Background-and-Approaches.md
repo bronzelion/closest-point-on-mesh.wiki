@@ -6,15 +6,15 @@ Given a Mesh, a Query Point and a search radius, retrieve the __closest point *o
 * The mesh will be a triangulated mesh
 * Input is from PLY ASCII file format
 
-### Background
+## Background
 Let us visualize this problem as follows. We have a Query point and search radius, take this to be a Bounding Sphere around the query point. We also have a mesh. A candidate point, should satisfy these conditions
 * Candidate point lies within the sphere
 * Candidate point lies on the mesh
 * This point should be the *closest* to Query point in terms of a distance metric.
 
-Now, we can think of this problem as an intersection of a mesh and the sphere. How quickly can we reduce this search space is the question at hand. Either we have a fast and efficient data structure for the mesh which helps reduce query time or we try to reduce the "problem space". 
+We can think of this problem as an intersection of a mesh and the sphere. How quickly can we reduce this search space is the question at hand. Either we have a fast and efficient data structure for the mesh which helps reduce query time or we try to reduce the "problem space". 
 
-The other spectrum is doing minimal/simple calculations of *O(n)*, and we have a large _compute_ resource for the same. Further speedup(if needed) is to think of this as parallel computing problem which can be solved as smaller disjoint problems.
+The other spectrum is doing minimal/simple calculations of *O(n)*, assuming we have abundant _compute_ resource. Further speedup(if needed) is to think of this as parallel computing problem which can be solved as smaller disjoint problems.
 
 ## Approaches to solution
 
@@ -32,6 +32,7 @@ Optimizations
 * When scanning through all vertices and edges to compute distance, maintain a list of vertices(end points of an edge) as a _set_.
 * These vertices are definitely the best candidates, which exist in the bounding sphere with the QueryPoint at its center and search distance being radius
 * We can save on looping through all faces, and can pick only those faces which have at least one of the vertices in this *set*
+* Most of this can be parallel, i.e when processing vertices and edges for minimum distance.
 
 ### 3. Volumetric Approach / BVH Tree / Sphere Tree 
 Most third party softwares, usually store the mesh data as some sort of a tree which partitions data based on proximity, so we have a faster access time. But, this data structure has an overhead of *building* it once, either top  down or bottom up. 
@@ -41,7 +42,6 @@ Most third party softwares, usually store the mesh data as some sort of a tree w
 * Shoot a ray from the point towards the mesh, and any volumes greater than the search distance can be dropped. The remaining volume can be used to find distances as mentioned above.
 * Dealing with volumes has a small flip side of overestimation - To estimate the *smallest* bounding volume for a given set of primitives. 
 
-
 ### 4. Numerical Methods  
-The last approach is purely a linear programming problem using optimization. Consider
+The last approach is purely a linear programming problem. Consider a triangle to be defined by a set of points on the edges and interior of itself. The *density* of points can be varied to have a tighter representation. Extending this to a mesh, we have a massive point cloud representation. The resolution of this mesh can be tweaked for better results. The problem is to now compute distances between points to find the closest withing the bounding sphere. As it is mostly a *square* operation this can be super quick.
  
