@@ -42,7 +42,10 @@ Most third party softwares, usually store the mesh data as some variant of a tre
 * Dealing with volumes has a small flip side of overestimation - To estimate the *smallest* bounding volume for a given set of primitives. 
 
 ### 4. Numerical Methods  
-The last approach is to look at it as a pure linear programming problem. Consider a triangle to be defined by a set of points on the edges and interior of itself. The *density* of points can be varied to have a tighter representation of the triangle. Extending this to a mesh, we have a massive point cloud representation. The resolution of this mesh can be tweaked for higher accuracy. 
+The last approach is to look at it as a pure linear programming problem. Consider a triangle to be defined by a set of points on the edges and interior of itself. The *density* of points can be varied to have a tighter representation of the triangle. Extending this to a mesh, we have a massive point cloud representation. The resolution of this mesh can be tweaked for higher accuracy.
+ 
+![Resolution of Points](http://montjoie.gforge.inria.fr/img/TriangleClassical_r9.png)
 
 The problem is to now compute distances between surface points and query point to find the minimum point. Computing squared distance can be used instead of the square root to help optimize speed. The resolution of points on mesh and the minimization step could vary depending on the trade off between computation time and accuracy.
+
  
