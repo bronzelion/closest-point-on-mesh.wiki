@@ -1,5 +1,4 @@
-WelcomWelcome to the closest-point-on-mesh wiki!
-e to the closest-point-on-mesh wiki!
+Welcome to the closest-point-on-mesh wiki!
 Here is the pseudo code for the solution
 
 If a point has to lie on a mesh, it should belong to any one of the following categories:
