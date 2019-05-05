@@ -17,7 +17,7 @@ The other spectrum is doing minimal/simple calculations of *O(n)*, assuming we h
 
 ## Approaches to solution
 
-###1. Brute Force
+### 1. Brute Force
 Loop through all primitives, find a point on mesh which is closest to the query point.
 
 ### 2. Simple Plausible Solution 
